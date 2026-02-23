@@ -1,0 +1,21 @@
+{
+  "name": "micro-frontend-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Micro-Frontends Demo with Webpack 5 Module Federation",
+  "workspaces": [
+    "team-a-header",
+    "team-b-products",
+    "shell"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm start --workspace=team-a-header\" \"npm start --workspace=team-b-products\" \"npm start --workspace=shell\"",
+    "build": "npm run build --workspaces",
+    "start:team-a": "npm start --workspace=team-a-header",
+    "start:team-b": "npm start --workspace=team-b-products",
+    "start:shell": "npm start --workspace=shell"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
